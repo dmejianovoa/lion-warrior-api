@@ -16,7 +16,7 @@ public record UpdateUserRequest(
         @Size(max = 100, message = "El email no puede superar 100 caracteres")
         String email,
 
-        @Pattern(regexp = "^\\d{3}-\\d{3}-\\d{4}$", message = "El formato debe ser 300-000-0000")
+        @Pattern(regexp = "^\\d{3} \\d{3} \\d{4}$", message = "El formato debe ser 300 000 0000")
         String phoneNumber
 ) {
 }
