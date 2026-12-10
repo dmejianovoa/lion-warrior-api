@@ -26,14 +26,15 @@ public class UserService {
 
     /** Registra un usuario nuevo. Siempre queda con rol client y la contraseña encriptada. */
     public UserResponse register(RegisterRequest request) {
-        if (userRepository.existsByEmail(request.email())) {
+        String email = request.email().trim();
+        if (userRepository.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un usuario con ese email");
         }
 
         User user = new User();
-        user.setUserName(request.userName());
-        user.setLastName(request.lastName());
-        user.setEmail(request.email());
+        user.setUserName(request.userName().trim());
+        user.setLastName(request.lastName().trim());
+        user.setEmail(email);
         user.setPhoneNumber(request.phoneNumber());
         user.setPasswordHash(passwordEncoder.encode(request.password()));
         // El rol nunca lo decide el cliente: evita que alguien se registre como admin
@@ -69,13 +70,13 @@ public class UserService {
 
         // Si cambia el email, que no lo tenga otro usuario
         if (request.email() != null && !request.email().equalsIgnoreCase(user.getEmail())
-            && userRepository.existsByEmail(request.email())) {
+            && userRepository.existsByEmail(request.email().trim())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un usuario con ese email");
         }
 
-        if (request.userName() != null) user.setUserName(request.userName());
-        if (request.lastName() != null) user.setLastName(request.lastName());
-        if (request.email() != null) user.setEmail(request.email());
+        if (request.userName() != null) user.setUserName(request.userName().trim());
+        if (request.lastName() != null) user.setLastName(request.lastName().trim());
+        if (request.email() != null) user.setEmail(request.email().trim());
         if (request.phoneNumber() != null) user.setPhoneNumber(request.phoneNumber());
 
         return UserResponse.from(userRepository.save(user));
