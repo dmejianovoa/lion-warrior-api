@@ -19,6 +19,7 @@ public record ServiceItemRequest(
         @Digits(integer = 8, fraction = 2, message = "El precio admite hasta 8 entereos y 2 decimales")
         BigDecimal servicePrice,
 
+        @NotNull(message = "La duración es obligatoria")
         @Positive(message = "La duración debe ser mayor a 0")
         Integer durationMin
 ) {
