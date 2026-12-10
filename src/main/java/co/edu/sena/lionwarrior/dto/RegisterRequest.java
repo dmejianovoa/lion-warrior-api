@@ -22,9 +22,10 @@ public record RegisterRequest(
         @Pattern(regexp = "^\\d{3} \\d{3} \\d{4}$", message = "Formato 300 000 0000")
         String phoneNumber,
 
-        @NotBlank(message = "La contraseña es incorrecta")
+        @NotBlank(message = "La contraseña es obligatoria")
         @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).{8,72}$",
-                            message = "La contraseña debe tener minimo 8 caracteres")
+                            message = "La contraseña debe tener minimo 8 caracteres, " +
+                                    "con al menos una letra y un numero")
         String password
 ) {
 }
