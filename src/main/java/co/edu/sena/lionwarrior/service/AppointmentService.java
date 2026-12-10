@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 /** Lógica de negocio de las citas. Cada método es una transacción. */
@@ -21,6 +22,7 @@ public class AppointmentService {
     private final UserRepository userRepository;
     private final BarberRepository barberRepository;
     private final ServiceItemRepository serviceItemRepository;
+    private static final ZoneId ZONA_COLOMBIA = ZoneId.of("America/Bogota");
 
     public AppointmentService(AppointmentRepository appointmentRepository,
                               UserRepository userRepository,
@@ -69,7 +71,7 @@ public class AppointmentService {
 
         // La cita no puede quedar en el pasado
         if (LocalDateTime.of(request.appointmentDate(), request.appointmentTime())
-                .isBefore(LocalDateTime.now())) {
+                .isBefore(LocalDateTime.now(ZONA_COLOMBIA))) {
             throw  new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Bad Request: La cita no puede tener fecha vencida");
         }
@@ -99,7 +101,7 @@ public class AppointmentService {
         appointment.setAppointmentDate(request.appointmentDate());
         appointment.setAppointmentTime(request.appointmentTime());
         appointment.setAppointmentStatus(AppointmentStatus.pending);
-        appointment.setCreatedAt(LocalDateTime.now());
+        appointment.setCreatedAt(LocalDateTime.now(ZONA_COLOMBIA));
 
         // Cada servicio guarda el precio vigente como subtotal
         for (ServiceItem service : services) {
